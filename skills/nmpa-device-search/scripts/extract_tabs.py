@@ -13,7 +13,7 @@ import json, time, os, sys, io
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8")
 
-CDP = "http://127.0.0.1:18800"
+CDP = os.getenv("NMPA_CDP_URL", "http://127.0.0.1:18800")
 url_file = sys.argv[1] if len(sys.argv) > 1 else None
 if not url_file:
     print("Usage: python extract_tabs.py <url_file.json>")

@@ -1,47 +1,37 @@
-# NMPA Medical Device Crawler
+# NMPA 医疗器械爬虫 Skills
 
-NMPA medical device data crawler, cleaner, verifier, and knowledge-base ingestion toolkit.
+本仓库用于保存医疗器械注册知识库采集过程中使用的 OpenClaw / Codex Skills。
 
-## Repository Layout
+当前主要包含两个能力：
+
+| Skill | 说明 |
+|---|---|
+| `nmpa-device-search` | 药监局医疗器械注册数据抓取。支持搜索关键词、提取列表 URL、抓取详情页字段、断点续爬、空缺补采和结果校验。 |
+| `nmpa-verify` | 药监局医疗器械数据验证。用于抽样核对详情页 URL 与注册证编号是否一致，辅助发现 URL 冲突、错配和采集异常。 |
+
+## 目录结构
 
 ```text
 nmpa-medical-device-crawler/
-  configs/      # crawler configuration templates
-  crawlers/     # standalone crawler modules
-  docs/         # project plans and technical notes
-  processors/   # data cleaning, merging, validation, and import scripts
-  skills/       # OpenClaw/Codex skills used during crawling and verification
+  README.md
+  .gitignore
+  skills/
+    nmpa-device-search/
+      SKILL.md
+      scripts/
+    nmpa-verify/
+      SKILL.md
+      references/
+      scripts/
 ```
 
-## Skills
+## 使用说明
 
-| Skill | Purpose |
-|---|---|
-| `cmde-ltgxwt-scraper` | Crawl CMDE common-question pages and export TXT/XLSX results. |
-| `nmpa-device-search` | Crawl NMPA medical-device registration search results and detail pages. |
-| `nmpa-verify` | Verify URL and registration-certificate consistency for collected NMPA records. |
-
-Each skill keeps the standard structure:
+每个 Skill 都是独立目录，核心说明写在各自的 `SKILL.md` 中：
 
 ```text
-skill-name/
-  SKILL.md
-  scripts/
-  references/
+skills/nmpa-device-search/SKILL.md
+skills/nmpa-verify/SKILL.md
 ```
 
-## Data Policy
-
-Do not commit large crawled datasets, browser caches, generated reports, or local `.env` files.
-
-Raw data and cleaned data should live outside this Git repository, for example:
-
-```text
-D:\work\爬取的知识库数据
-```
-
-## Suggested Repository Description
-
-```text
-NMPA medical device data crawler, cleaner, and knowledge-base ingestion toolkit.
-```
+脚本放在对应 Skill 的 `scripts/` 目录下。使用前请先阅读对应 `SKILL.md`，确认运行环境、输入文件和输出路径。

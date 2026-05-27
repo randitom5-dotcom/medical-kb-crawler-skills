@@ -13,11 +13,13 @@ extract_direct.py — 逐条直接 CDP 提取（绕过 URL 重定向匹配问题
 依赖：
   - playwright
 """
+import shutil
 import subprocess, json, time, os, sys, io
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 
-OC = r"C:\Users\Administrator\AppData\Roaming\npm\openclaw.cmd"
+OC = os.getenv("OPENCLAW_CMD") or shutil.which("openclaw.cmd") or shutil.which("openclaw")
+CDP = os.getenv("NMPA_CDP_URL", "http://127.0.0.1:18800")
 
 def log(msg):
     print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
@@ -26,6 +28,9 @@ def log(msg):
 url_file = sys.argv[1] if len(sys.argv) > 1 else None
 if not url_file:
     log("Usage: python extract_direct.py <url_file.json> [--positions P1R1 P2R3 ...]")
+    sys.exit(1)
+if not OC:
+    log("ERROR: openclaw command not found. Set OPENCLAW_CMD or add openclaw to PATH.")
     sys.exit(1)
 
 positions = []
@@ -75,7 +80,7 @@ for i, (page, row, url) in enumerate(targets):
     time.sleep(12)
     
     pw = sync_playwright().start()
-    b = pw.chromium.connect_over_cdp('http://127.0.0.1:18800')
+    b = pw.chromium.connect_over_cdp(CDP)
     
     pages = [pg for pg in b.contexts[0].pages if "search-info.html" in pg.url]
     if not pages:

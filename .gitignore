@@ -1,12 +1,9 @@
-# Environment
+# 环境配置
 .env
 .env.*
 !.env.example
-.venv/
-venv/
-env/
 
-# Python
+# Python 缓存
 __pycache__/
 *.py[cod]
 *$py.class
@@ -14,13 +11,12 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
-# Node / frontend if added later
-node_modules/
-dist/
-build/
-.vite/
+# 虚拟环境
+.venv/
+venv/
+env/
 
-# Local crawler outputs
+# 本地数据与运行输出
 data/
 raw/
 cleaned/
@@ -28,12 +24,16 @@ outputs/
 reports/
 downloads/
 attachments/
+cache/
+tmp/
+
+# 日志和临时文件
 *.log
 *.tmp
 *.bak
 ~$*
 
-# Large document/data artifacts
+# 大型爬取产物
 *.pdf
 *.doc
 *.docx
@@ -41,12 +41,16 @@ attachments/
 *.xlsx
 *.csv
 *.jsonl
+detail_P*.json
+P*R*.json
+_urls_*.json
+_extract_ckpt.json
+_verify_samples.json
+_results.json
+temp_detail/
+detail/
 
-# Keep config examples and documentation JSON if explicitly added
-!configs/**/*.json
-!docs/**/*.json
-
-# OS / IDE
+# 系统和编辑器文件
 .DS_Store
 Thumbs.db
 .idea/

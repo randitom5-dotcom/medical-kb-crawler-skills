@@ -6,6 +6,7 @@ Usage: python extract_direct_batch.py <url_file.json> --positions P1R1 P2R3 ...
 import json, time, os, sys, io, re
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
+CDP = os.getenv("NMPA_CDP_URL", "http://127.0.0.1:18800")
 
 def log(msg):
     print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
@@ -39,7 +40,7 @@ from playwright.sync_api import sync_playwright
 log(f"Direct batch extraction: {len(targets)} records (fast mode)")
 
 pw = sync_playwright().start()
-b = pw.chromium.connect_over_cdp('http://127.0.0.1:18800')
+b = pw.chromium.connect_over_cdp(CDP)
 ctx = b.contexts[0]
 
 ok_count = 0

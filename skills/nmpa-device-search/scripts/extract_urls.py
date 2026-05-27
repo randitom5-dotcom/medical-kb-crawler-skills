@@ -25,11 +25,11 @@ from urllib.parse import quote
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 
-CDP = "http://127.0.0.1:18800"
+CDP = os.getenv("NMPA_CDP_URL", "http://127.0.0.1:18800")
 SEARCH_URL = "https://www.nmpa.gov.cn/datasearch/search-result.html"
 
 # ====== 输出目录 ======
-OUT_ROOT = r"D:\work\爬虫\claw\result\end"
+OUT_ROOT = os.getenv("NMPA_OUT_ROOT", os.path.join(os.getcwd(), "outputs"))
 
 def log(msg):
     print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)

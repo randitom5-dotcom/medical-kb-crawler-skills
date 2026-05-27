@@ -19,12 +19,13 @@ extract_batch.py — Phase 2: 批量提取 NMPA 器械详情数据
   - extract_tabs.py（同目录）
   - playwright
 """
+import shutil
 import subprocess, json, time, os, sys, io
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 
 # ====== 配置 ======
-OC = r"C:\Users\Administrator\AppData\Roaming\npm\openclaw.cmd"
+OC = os.getenv("OPENCLAW_CMD") or shutil.which("openclaw.cmd") or shutil.which("openclaw")
 BATCH_SIZE = 5
 WAIT_SEC = 12
 # ==================
@@ -42,6 +43,9 @@ def main():
         sys.exit(1)
     
     url_file = sys.argv[1]
+    if not OC:
+        log("ERROR: openclaw command not found. Set OPENCLAW_CMD or add openclaw to PATH.")
+        sys.exit(1)
     base_dir = os.path.dirname(os.path.abspath(url_file))
     ckpt_file = os.path.join(base_dir, "_extract_ckpt.json")
     
